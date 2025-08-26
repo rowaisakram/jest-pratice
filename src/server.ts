@@ -1,10 +1,13 @@
 import http from "http";
 import express from "express";
 import logging from "./config/logging";
+import "reflect-metadata";
 import { loggingHandler } from "./middlewear/loggingHandler";
 import { corsHandler } from "./middlewear/corsHandler";
 import { routeNotFound } from "./middlewear/routeNotFound";
 import { SERVER, SERVER_HOST, SERVER_PORT } from "./config/config";
+import { defineRoutes } from "./modules/routes";
+import MainController from "./controller/main";
 
 export const application = express();
 export let httpServer: ReturnType<typeof http.createServer>;
@@ -25,9 +28,7 @@ export const Main = () => {
   logging.info("-------------------");
   logging.info("Controller Routing");
   logging.info("-------------------");
-  application.get("/main/healthCheck", (req, res, next) => {
-    return res.status(200).json({ message: "Server is running" });
-  });
+  defineRoutes([MainController], application);
 
   logging.info("-------------------");
   logging.info("Route Not Found");
