@@ -12,7 +12,7 @@ export let httpServer: ReturnType<typeof http.createServer>;
 export const Main = () => {
   logging.info("-------------------");
   logging.info("Initializing API");
-  logging.info("-------------------");
+  logging.info("--------------------");
   application.use(express.urlencoded({ extended: true }));
   application.use(express.json());
 
